@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block body %}
+<main class="auth-wrap"><section class="auth-card"><div class="brand"><span class="brand-mark">Py</span><span>PythonStudio</span></div>
+<h1>{{ "Create your account" if mode == "register" else "Welcome back" }}</h1>
+<p class="muted">A browser-based Python workspace.</p>
+{% with messages = get_flashed_messages() %}{% if messages %}<div class="flash">{% for m in messages %}{{m}}{% endfor %}</div>{% endif %}{% endwith %}
+<form method="post">
+<label>Username<input name="username" required minlength="3" maxlength="24" autocomplete="username" placeholder="your_username"></label>
+<label>Password<input type="password" name="password" required minlength="8" autocomplete="{{'new-password' if mode == 'register' else 'current-password'}}" placeholder="At least 8 characters"></label>
+<button class="primary full" type="submit">{{ "Create account" if mode == "register" else "Log in" }}</button>
+</form><p class="switch">{{ "Already have an account?" if mode == "register" else "New to PythonStudio?" }}
+<a href="{{ url_for('login' if mode == 'register' else 'register') }}">{{ "Log in" if mode == "register" else "Create an account" }}</a></p>
+</section></main>{% endblock %}

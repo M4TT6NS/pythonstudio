@@ -1,0 +1,20 @@
+{% extends "base.html" %}{% block body %}
+<header class="topbar"><div class="brand"><span class="brand-mark">Py</span><span>PythonStudio</span></div>
+<div class="top-actions"><span class="user-chip">{{username}}</span><form method="post" action="{{url_for('logout')}}"><button class="quiet">Log out</button></form></div></header>
+<main class="workspace">
+<aside class="sidebar"><div class="side-heading">YOUR WORKSPACE <button id="newProject" class="small-plus" title="New project">+</button></div>
+<div id="projectList" class="project-list"></div><div class="sidebar-note">Projects are private to your account.</div></aside>
+<section class="main-panel">
+<div class="project-toolbar"><input id="projectName" class="project-name" value="Untitled project" aria-label="Project name">
+<div class="toolbar-actions"><button id="saveBtn" class="primary">Save</button><button id="downloadBtn" class="secondary">Download .py</button></div></div>
+<div class="editor-layout"><section class="editor-section"><div class="section-label"><span>main.py</span><span class="muted">Python editor</span></div>
+<div class="code-wrap"><div id="lineNumbers" class="line-numbers">1</div><textarea id="codeEditor" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Python code">print("Hello, world!")
+print("Welcome to PythonStudio.")</textarea></div>
+<div class="runbar"><button id="runBtn" class="run-button">▶ Run Python</button><input id="packages" placeholder="Extra packages (comma-separated), e.g. numpy, pandas"><button id="installBtn" class="secondary">Install</button><span id="status" class="muted">Runtime loads on first run</span></div></section>
+<section class="output-section"><div class="section-label"><span>OUTPUT</span><button id="clearOutput" class="quiet">Clear</button></div><pre id="output" class="output">Your program's output will appear here.</pre></section></div>
+<section class="ui-section"><div class="section-label"><span>UI BUILDER PREVIEW</span><span class="muted">Build browser UIs from Python</span></div>
+<div class="ui-help">Use the built-in <code>ui</code> module in your code: <code>ui.title("My App")</code>, <code>ui.text("Hello")</code>, <code>ui.button("Click me")</code>.</div>
+<iframe id="uiPreview" title="Python UI preview" sandbox="allow-scripts" srcdoc="<body style='font:14px system-ui;color:#8d96a8;background:#11151d;padding:18px'>Your Python UI will appear here.</body>"></iframe></section>
+</section></main>
+<script src="https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js"></script>
+<script src="{{url_for('static',filename='studio.js')}}"></script>{% endblock %}
